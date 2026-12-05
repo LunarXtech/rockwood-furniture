@@ -1,0 +1,244 @@
+:root {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --cream: #f8f5ef;
+  --cream-soft: #f2ede4;
+  --ink: #1a1816;
+  --muted: #6e675f;
+  --bronze: #a88346;
+  --bronze-light: #c8a463;
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  font-family: var(--font-sans);
+  background-color: var(--cream);
+  color: var(--ink);
+  scroll-behavior: smooth;
+}
+
+.font-display,
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-serif);
+}
+
+/* Refined scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f1ece3;
+}
+::-webkit-scrollbar-thumb {
+  background: #cfc6b8;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #a88346;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Scroll progress hairline */
+#scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 0%;
+  background: linear-gradient(90deg, #8e6b32, #c8a463, #a88346);
+  z-index: 60;
+  pointer-events: none;
+  transition: width 50ms linear;
+}
+
+/* Scroll Reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.85s var(--ease-luxury), transform 0.85s var(--ease-luxury);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 {
+  transition-delay: 100ms;
+}
+.reveal-delay-2 {
+  transition-delay: 200ms;
+}
+
+/* Hero entrance stagger */
+@keyframes fadeUpSoft {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-stagger-1 {
+  animation: fadeUpSoft 0.85s var(--ease-luxury) 0.05s both;
+}
+.hero-stagger-2 {
+  animation: fadeUpSoft 0.95s var(--ease-luxury) 0.16s both;
+}
+.hero-stagger-3 {
+  animation: fadeUpSoft 0.95s var(--ease-luxury) 0.28s both;
+}
+
+/* Card fade in */
+@keyframes cardFade {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.masonry-card-anim {
+  animation: cardFade 0.55s var(--ease-luxury) both;
+}
+
+/* Modal pop */
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal-panel {
+  animation: modalPop 0.36s var(--ease-luxury) both;
+}
+
+/* Smooth transitions for carousel swap */
+.carousel-img-fade {
+  transition: opacity 0.4s ease, transform 0.6s var(--ease-luxury);
+}
+
+/* Feature reel grab cursor */
+#feature-reel {
+  cursor: grab;
+}
+#feature-reel:active {
+  cursor: grabbing;
+}
+
+/* Gentle scroll cue bounce */
+@keyframes floatDown {
+  0%, 100% {
+    transform: translate(-50%, 0);
+  }
+  50% {
+    transform: translate(-50%, 8px);
+  }
+}
+
+.scroll-cue {
+  animation: floatDown 2.2s ease-in-out infinite;
+}
+
+/* Marquee strip */
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 34s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Adaptive navbar theme when over dark hero vs light sections */
+#main-header.header-dark .nav-pill-surface {
+  background: rgba(15, 14, 13, 0.72);
+  border-color: rgba(197, 160, 89, 0.25);
+  color: #f5f1eb;
+}
+
+#main-header.header-dark .nav-link-item {
+  color: #d8d1c7;
+}
+
+#main-header.header-dark .nav-link-item:hover {
+  color: #dfc285;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+#main-header.header-dark .nav-brand-text {
+  color: #f5f1eb;
+}
+
+/* Luxury Hero Slideshow */
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(1.08) translateX(2.5%);
+  transition: opacity 1.3s var(--ease-luxury), transform 6.2s ease-out;
+  will-change: opacity, transform;
+}
+
+.hero-slide.is-active {
+  opacity: 0.52;
+  transform: scale(1.02) translateX(0%);
+}
+
+/* Luxury grain texture for dark sections */
+.luxury-grain {
+  background-image: radial-gradient(rgba(197, 160, 89, 0.06) 1px, transparent 0);
+  background-size: 28px 28px;
+}
+
+/* Floating WhatsApp pulse */
+@keyframes waPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 14px rgba(37, 211, 102, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+  }
+}
+
+.wa-float-btn {
+  animation: waPulse 2.8s infinite;
+}
+
+

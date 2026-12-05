@@ -1,0 +1,6 @@
+node_modules/
+src/
+vite.config.js
+data/products.live.json
+.DS_Store
+Thumbs.db
