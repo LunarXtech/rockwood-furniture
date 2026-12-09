@@ -1,6 +1,8 @@
-const CATEGORIES = ['All', 'Dining', 'Living', 'Bedroom', 'Storage & Cabinets', 'Decor & Shrines']
+const CATEGORIES = ['All', 'Dining', 'Living', 'Bedroom', 'Storage & Cabinets', 'Decor & Outdoor']
 const WHATSAPP_NUM = '94777774881'
 const AUTH_KEY = 'rockwood_admin_auth_v1'
+// Paste your full PDF catalog link below when ready (e.g. Google Drive / PDF URL)
+const CATALOG_DOWNLOAD_URL = ''
 
 const state = {
   products: [],
@@ -140,7 +142,7 @@ function renderShowcaseCarousel() {
   if (catEl) catEl.textContent = `${current.category} · ${current.status}`
 
   const priceEl = $('center-showcase-price')
-  if (priceEl) priceEl.textContent = formatLKR(current.price)
+  if (priceEl) priceEl.textContent = 'Custom Sizing & Pricing on Inquiry'
 
   const wingLeft = $('wing-left-img')
   if (wingLeft) {
@@ -217,9 +219,9 @@ function renderCategoryTabs() {
 }
 
 function buildProductWhatsAppUrl(p) {
-  const message = `Hello Rockwood Furniture, I am interested in "${p.name}" (${p.category} · ${formatLKR(
-    p.price,
-  )}). Dimensions: ${p.dimensions || 'Custom'}. Could you share availability and ordering details?`
+  const message = `Hello Rockwood Furniture, I am interested in "${p.name}" (${p.category}). Dimensions: ${
+    p.dimensions || 'Custom'
+  }. Could you share pricing, availability, and custom-made options?`
   return `https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent(message)}`
 }
 
@@ -316,7 +318,7 @@ function renderStorefront() {
           <div>
             <div class="flex items-center justify-between gap-2 text-[11px] uppercase tracking-[0.18em] text-[#8A7F73]">
               <span>${escapeHtml(p.status)}</span>
-              <span class="text-[#9B7938] font-medium">${formatLKR(p.price)}</span>
+              <span class="text-[#9B7938] font-medium">Custom Made Available</span>
             </div>
             <h3 class="font-display text-2xl text-[#1C1917] mt-2 leading-snug group-hover:text-[#9B7938] transition-colors">
               ${escapeHtml(p.name)}
@@ -373,29 +375,26 @@ function openProductModal(p) {
   $('pm-category').textContent = p.category
   $('pm-status').textContent = p.status
   $('pm-name').textContent = p.name
-  $('pm-price').textContent = formatLKR(p.price)
   $('pm-desc').textContent = p.description || ''
   $('pm-material').textContent = p.material || 'Seasoned Solid Timber'
   $('pm-dimensions').textContent = p.dimensions || 'Custom Dimensions Available'
-  $('pm-whatsapp').href = `https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent(
-    `Hello Rockwood Furniture, I am interested in "${p.name}" (${formatLKR(
-      p.price,
-    )}). Could you share availability and customization options?`,
-  )}`
+  $('pm-whatsapp').href = buildProductWhatsAppUrl(p)
   $('product-modal').classList.remove('hidden')
   refreshIcons()
 }
 
 // ==================== ADMIN RENDER ====================
 function renderAdmin() {
-  const totalValue = state.products.reduce((s, p) => s + (Number(p.price) || 0), 0)
   const featuredCount = state.products.filter((p) => p.featured).length
   const inStockCount = state.products.filter((p) => p.status === 'In Stock').length
+  const customCount = state.products.filter(
+    (p) => p.status === 'Custom Made' || p.status === 'Made to Order',
+  ).length
 
   $('stat-total').textContent = state.products.length
   $('stat-featured').textContent = featuredCount
   $('stat-instock').textContent = inStockCount
-  $('stat-value').textContent = formatLKR(totalValue)
+  if ($('stat-custom')) $('stat-custom').textContent = customCount
 
   const catWrap = $('admin-cat-tabs')
   catWrap.innerHTML = CATEGORIES.map((cat) => {
@@ -427,7 +426,7 @@ function renderAdmin() {
 
   const tbody = $('admin-table-body')
   if (filtered.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="6" class="py-14 text-center text-[#8E867C]">No products found. Click "Add Product" to create a new listing.</td></tr>`
+    tbody.innerHTML = `<tr><td colspan="5" class="py-14 text-center text-[#8E867C]">No products found. Click "Add Product" to create a new listing.</td></tr>`
     return
   }
 
@@ -436,7 +435,7 @@ function renderAdmin() {
       const badgeClass =
         item.status === 'In Stock'
           ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/25'
-          : item.status === 'Made to Order'
+          : item.status === 'Custom Made' || item.status === 'Made to Order'
           ? 'bg-amber-500/15 text-amber-300 border border-amber-500/25'
           : 'bg-red-500/15 text-red-300 border border-red-500/25'
 
@@ -454,7 +453,6 @@ function renderAdmin() {
         <td class="py-4 px-4">
           <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-[#D8D1C7]">${escapeHtml(item.category)}</span>
         </td>
-        <td class="py-4 px-4 font-medium text-[#DFC285] whitespace-nowrap">${formatLKR(item.price)}</td>
         <td class="py-4 px-4">
           <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-medium ${badgeClass}">${escapeHtml(item.status)}</span>
         </td>
@@ -519,13 +517,12 @@ function openEditorModal(product = null) {
     $('ed-id').value = product.id
     $('ed-name').value = product.name
     $('ed-category').value = product.category
-    $('ed-price').value = product.price
     $('ed-material').value = product.material || ''
     $('ed-dimensions').value = product.dimensions || ''
     $('ed-status').value = product.status || 'In Stock'
     $('ed-featured').checked = Boolean(product.featured)
-    $('ed-image').value = product.image || '/images/dining-curved-blush.jpg'
-    $('ed-image-preview').src = product.image || '/images/dining-curved-blush.jpg'
+    $('ed-image').value = product.image || '/images/dining-cane-teak.jpg'
+    $('ed-image-preview').src = product.image || '/images/dining-cane-teak.jpg'
     $('ed-description').value = product.description || ''
   } else {
     $('editor-eyebrow').textContent = 'New Creation'
@@ -535,8 +532,8 @@ function openEditorModal(product = null) {
     $('editor-form').reset()
     $('ed-category').value = 'Dining'
     $('ed-status').value = 'In Stock'
-    $('ed-image').value = '/images/dining-curved-blush.jpg'
-    $('ed-image-preview').src = '/images/dining-curved-blush.jpg'
+    $('ed-image').value = '/images/dining-cane-teak.jpg'
+    $('ed-image-preview').src = '/images/dining-cane-teak.jpg'
   }
   $('editor-modal').classList.remove('hidden')
   refreshIcons()
@@ -748,6 +745,17 @@ function bindEvents() {
   $('nav-admin-btn').addEventListener('click', openAdminFlow)
   $('footer-admin-btn').addEventListener('click', openAdminFlow)
 
+  // Download Full Catalog buttons (ready for user's catalog URL)
+  document.querySelectorAll('[data-download-catalog]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (CATALOG_DOWNLOAD_URL) {
+        window.open(CATALOG_DOWNLOAD_URL, '_blank', 'noopener,noreferrer')
+      } else {
+        showToast('Full Catalog download link coming soon — or message us on WhatsApp!')
+      }
+    })
+  })
+
   // Carousel controls
   $('carousel-prev').addEventListener('click', (e) => {
     e.stopPropagation()
@@ -905,12 +913,11 @@ function bindEvents() {
     const payload = {
       name: $('ed-name').value.trim(),
       category: $('ed-category').value,
-      price: Number($('ed-price').value) || 0,
       material: $('ed-material').value.trim(),
       dimensions: $('ed-dimensions').value.trim(),
       status: $('ed-status').value,
       featured: $('ed-featured').checked,
-      image: $('ed-image').value.trim() || '/images/dining-curved-blush.jpg',
+      image: $('ed-image').value.trim() || '/images/dining-cane-teak.jpg',
       description: $('ed-description').value.trim(),
     }
 
