@@ -1,7 +1,7 @@
-﻿const CATEGORIES = ['All', 'Dining', 'Living', 'Bedroom', 'Storage & Cabinets', 'Decor & Outdoor']
+const CATEGORIES = ['All', 'Dining', 'Living', 'Bedroom', 'Storage & Cabinets', 'Decor & Outdoor']
 const WHATSAPP_NUM = '94777774881'
 const AUTH_KEY = 'rockwood_admin_auth_v1'
-const PRODUCTS_STORAGE_KEY = 'rockwood_products_static_v2'
+const PRODUCTS_STORAGE_KEY = 'rockwood_products_static_v3'
 // Paste your full PDF catalog link below when ready (e.g. Google Drive / PDF URL)
 const CATALOG_DOWNLOAD_URL = ''
 let useRemoteApi = false
@@ -215,7 +215,7 @@ function renderShowcaseCarousel() {
   if (titleEl) titleEl.textContent = current.name
 
   const catEl = $('center-showcase-cat')
-  if (catEl) catEl.textContent = `${current.category} Â· ${current.status}`
+  if (catEl) catEl.textContent = `${current.category} - ${current.status}`
 
   const priceEl = $('center-showcase-price')
   if (priceEl) priceEl.textContent = 'Custom Sizing & Pricing on Inquiry'
@@ -414,7 +414,7 @@ function renderStorefront() {
               class="inline-flex items-center gap-1.5 text-[#128C7E] hover:text-[#25D366] font-semibold shrink-0 transition-colors"
             >
               <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
-              <span>Order on WhatsApp â†’</span>
+              <span>Order on WhatsApp -></span>
             </a>
           </div>
         </div>
@@ -827,7 +827,7 @@ function bindEvents() {
       if (CATALOG_DOWNLOAD_URL) {
         window.open(CATALOG_DOWNLOAD_URL, '_blank', 'noopener,noreferrer')
       } else {
-        showToast('Full Catalog download link coming soon â€” or message us on WhatsApp!')
+        showToast('Full Catalog download link coming soon - or message us on WhatsApp!')
       }
     })
   })

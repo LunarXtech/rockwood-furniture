@@ -1,10 +1,10 @@
-﻿[
+[
   {
     "id": "rw-101",
     "name": "Ceylon Cane-Back 6-Seater Solid Teak Dining Suite",
     "category": "Dining",
     "material": "Seasoned Solid Ceylon Teak, Natural Woven Rattan Cane & Charcoal Linen",
-    "dimensions": "185 Ã— 95 Ã— 76 cm Â· Custom Sizes Available",
+    "dimensions": "185 x 95 x 76 cm - Custom Sizes Available",
     "status": "In Stock",
     "featured": true,
     "image": "./images/dining-cane-teak.jpg",
@@ -40,7 +40,7 @@
     "name": "Kandy Woven Rattan & Teak Sideboard Buffet",
     "category": "Storage & Cabinets",
     "material": "Kiln-Dried Solid Teak & Hand-Loomed Natural Cane",
-    "dimensions": "155 Ã— 45 Ã— 82 cm Â· Custom Sizing Available",
+    "dimensions": "155 x 45 x 82 cm - Custom Sizing Available",
     "status": "In Stock",
     "featured": true,
     "image": "./images/sideboard-cane-teak.jpg",
@@ -52,7 +52,7 @@
     "name": "Mist-Blue Velvet Chesterfield Tufted Sofa",
     "category": "Living",
     "material": "Plush Mist-Blue Velvet, Deep Button Tufting, Brass Nailhead Trim & Solid Teak Legs",
-    "dimensions": "225 Ã— 92 Ã— 78 cm Â· Custom Fabrics & Colors",
+    "dimensions": "225 x 92 x 78 cm - Custom Fabrics & Colors",
     "status": "Custom Made",
     "featured": true,
     "image": "./images/sofa-chesterfield-blue.jpg",
@@ -64,19 +64,19 @@
     "name": "Sage Velvet L-Shaped Chaise Sectional & Teak Table",
     "category": "Living",
     "material": "Soft Sage Velvet Upholstery & Solid Teak Plinth Coffee Table",
-    "dimensions": "290 Ã— 195 Ã— 80 cm Â· Left or Right Chaise Custom",
+    "dimensions": "290 x 195 x 80 cm - Left or Right Chaise Custom",
     "status": "Custom Made",
     "featured": true,
     "image": "./images/sofa-sectional-sage.jpg",
     "imagePosition": "object-center",
-    "description": "A sleek contemporary L-shaped lounge sectional with generous chaise seating and minimalist solid teak coffee tableâ€”tailored to your exact living room floor plan."
+    "description": "A sleek contemporary L-shaped lounge sectional with generous chaise seating and minimalist solid teak coffee table - tailored to your exact living room floor plan."
   },
   {
     "id": "rw-107",
     "name": "Athurugiriya 3-Door Solid Teak Wardrobe",
     "category": "Bedroom",
     "material": "Selected Solid Ceylon Teak & Brushed Steel Hardware",
-    "dimensions": "165 Ã— 60 Ã— 205 cm Â· Custom Interiors",
+    "dimensions": "165 x 60 x 205 cm - Custom Interiors",
     "status": "In Stock",
     "featured": false,
     "image": "./images/wardrobe-teak-3door.jpg",
@@ -88,7 +88,7 @@
     "name": "Ceylon Rattan & Solid Teak Media Console",
     "category": "Storage & Cabinets",
     "material": "Seasoned Solid Teak & Natural Woven Cane Panels",
-    "dimensions": "180 Ã— 45 Ã— 58 cm Â· Custom Lengths Available",
+    "dimensions": "180 x 45 x 58 cm - Custom Lengths Available",
     "status": "In Stock",
     "featured": false,
     "image": "./images/tv-console-cane-new.jpg",
@@ -100,7 +100,7 @@
     "name": "Veranda Slatted Solid Teak 3-Seater Bench",
     "category": "Decor & Outdoor",
     "material": "Weather-Seasoned Solid Ceylon Teak",
-    "dimensions": "150 Ã— 62 Ã— 88 cm Â· Custom Lengths",
+    "dimensions": "150 x 62 x 88 cm - Custom Lengths",
     "status": "In Stock",
     "featured": false,
     "image": "./images/bench-teak-veranda.jpg",
@@ -112,7 +112,7 @@
     "name": "Solid Teak Full-Length Mirror & 4-Drawer Vanity",
     "category": "Bedroom",
     "material": "Solid Teak Timber, Full-Height Glass Mirror & Brushed Pulls",
-    "dimensions": "105 Ã— 46 Ã— 195 cm Â· Custom Sizing",
+    "dimensions": "105 x 46 x 195 cm - Custom Sizing",
     "status": "In Stock",
     "featured": false,
     "image": "./images/dressing-table-teak.jpg",
@@ -124,31 +124,31 @@
     "name": "Natural Cane & Teak 2-Door Accent Cabinet",
     "category": "Storage & Cabinets",
     "material": "Solid Teak, Woven Natural Rattan & Antique Brass Knobs",
-    "dimensions": "95 Ã— 42 Ã— 98 cm Â· Custom Shelving",
+    "dimensions": "95 x 42 x 98 cm - Custom Shelving",
     "status": "In Stock",
     "featured": false,
     "image": "./images/cabinet-cane-2door.jpg",
     "imagePosition": "object-center",
-    "description": "Compact, airy storage finished in warm solid teak with breathable rattan cane doors and solid brass pullsâ€”ideal for foyers, dining rooms, or linen storage."
+    "description": "Compact, airy storage finished in warm solid teak with breathable rattan cane doors and solid brass pulls - ideal for foyers, dining rooms, or linen storage."
   },
   {
     "id": "rw-112",
     "name": "Louvered Solid Teak 2-Door Entryway Cabinet",
     "category": "Storage & Cabinets",
     "material": "Hand-Crafted Solid Teak Louvers & Brass Knobs",
-    "dimensions": "100 Ã— 40 Ã— 96 cm Â· Custom Heights",
+    "dimensions": "100 x 40 x 96 cm - Custom Heights",
     "status": "In Stock",
     "featured": false,
     "image": "./images/cabinet-louvered-teak.jpg",
     "imagePosition": "object-center",
-    "description": "Sculptural angled teak louver doors provide natural airflow and rich shadow linesâ€”perfect as a luxury foyer shoe cabinet or hallway organizer."
+    "description": "Sculptural angled teak louver doors provide natural airflow and rich shadow lines - perfect as a luxury foyer shoe cabinet or hallway organizer."
   },
   {
     "id": "rw-113",
     "name": "Slatted Solid Teak Square Coffee Table",
     "category": "Living",
     "material": "100% Seasoned Solid Ceylon Teak",
-    "dimensions": "90 Ã— 90 Ã— 42 cm Â· Custom Dimensions",
+    "dimensions": "90 x 90 x 42 cm - Custom Dimensions",
     "status": "In Stock",
     "featured": false,
     "image": "./images/coffee-table-slatted.jpg",
@@ -156,4 +156,3 @@
     "description": "A grounded square center table showcasing precision-spaced solid teak slats framed within mitered timber rails and sturdy corner legs."
   }
 ]
-

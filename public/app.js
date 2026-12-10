@@ -139,7 +139,7 @@ function renderShowcaseCarousel() {
   if (titleEl) titleEl.textContent = current.name
 
   const catEl = $('center-showcase-cat')
-  if (catEl) catEl.textContent = `${current.category} · ${current.status}`
+  if (catEl) catEl.textContent = `${current.category} - ${current.status}`
 
   const priceEl = $('center-showcase-price')
   if (priceEl) priceEl.textContent = 'Custom Sizing & Pricing on Inquiry'
@@ -338,7 +338,7 @@ function renderStorefront() {
               class="inline-flex items-center gap-1.5 text-[#128C7E] hover:text-[#25D366] font-semibold shrink-0 transition-colors"
             >
               <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
-              <span>Order on WhatsApp →</span>
+              <span>Order on WhatsApp -></span>
             </a>
           </div>
         </div>
@@ -751,7 +751,7 @@ function bindEvents() {
       if (CATALOG_DOWNLOAD_URL) {
         window.open(CATALOG_DOWNLOAD_URL, '_blank', 'noopener,noreferrer')
       } else {
-        showToast('Full Catalog download link coming soon — or message us on WhatsApp!')
+        showToast('Full Catalog download link coming soon - or message us on WhatsApp!')
       }
     })
   })
