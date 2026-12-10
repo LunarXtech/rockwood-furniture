@@ -1,7 +1,7 @@
 const CATEGORIES = ['All', 'Dining', 'Living', 'Bedroom', 'Storage & Cabinets', 'Decor & Outdoor']
 const WHATSAPP_NUM = '94777774881'
 const AUTH_KEY = 'rockwood_admin_auth_v1'
-const PRODUCTS_STORAGE_KEY = 'rockwood_products_static_v3'
+const PRODUCTS_STORAGE_KEY = 'rockwood_products_static_v4'
 // Paste your full PDF catalog link below when ready (e.g. Google Drive / PDF URL)
 const CATALOG_DOWNLOAD_URL = ''
 let useRemoteApi = false
@@ -71,7 +71,7 @@ function saveLocalProducts() {
 }
 
 async function fetchSeedProducts() {
-  const res = await fetch('./data/products.json')
+  const res = await fetch('./data/products.json?v=4', { cache: 'no-store' })
   if (!res.ok) throw new Error('Failed to load seed products')
   return res.json()
 }
@@ -414,7 +414,7 @@ function renderStorefront() {
               class="inline-flex items-center gap-1.5 text-[#128C7E] hover:text-[#25D366] font-semibold shrink-0 transition-colors"
             >
               <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
-              <span>Order on WhatsApp -></span>
+              <span>Order on WhatsApp &rarr;</span>
             </a>
           </div>
         </div>
